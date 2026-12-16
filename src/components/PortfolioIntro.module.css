@@ -1,0 +1,102 @@
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  width: 100%;
+  place-items: center;
+  border: 0;
+  padding: 1.25rem;
+  background: transparent;
+  color: #faf9f7;
+  text-align: left;
+  cursor: pointer;
+}
+.cover {
+  position: absolute;
+  inset: 0;
+  background: #080809;
+}
+.wordmark {
+  position: relative;
+  display: grid;
+  gap: .25rem;
+}
+.greeting, .skip {
+  font: 500 .9rem/1.45 var(--font-hk-grotesk), sans-serif;
+}
+.greeting {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  animation: rise 430ms cubic-bezier(.2, .75, .28, 1) both;
+}
+.wave {
+  display: inline-block;
+  transform-origin: bottom right;
+  animation: wave 830ms 75ms ease-in-out both;
+}
+.line {
+  position: relative;
+  white-space: nowrap;
+  font: italic 500 clamp(2.25rem, 10vw, 7rem)/1.03 var(--font-instrument-serif), Georgia, serif;
+  letter-spacing: .01em;
+}
+.reserve {
+  visibility: hidden;
+  display: inline-block;
+  padding-right: .18em;
+}
+.typed {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: inline-flex;
+  align-items: center;
+}
+.name { display: inline-block; transform-origin: top left; }
+.caret {
+  width: 2px;
+  height: .69em;
+  margin-left: .075em;
+  background: #faf9f7;
+  animation: blink 720ms step-end infinite;
+}
+.skip {
+  position: absolute;
+  inset-inline: 1rem;
+  bottom: max(1.5rem, env(safe-area-inset-bottom));
+  text-align: center;
+  opacity: .75;
+  font-size: .75rem;
+  animation: rise 400ms 240ms ease-out both;
+}
+.intro[data-leaving] .cover {
+  animation: slide-away 640ms cubic-bezier(.77, 0, .23, 1) both;
+}
+.intro[data-leaving] :is(.greeting, .skip) { animation: fade 210ms ease-out both; }
+.replay {
+  position: fixed;
+  bottom: 1rem;
+  left: 1rem;
+  z-index: 80;
+  padding: .6rem .85rem;
+  border: 1px solid currentColor;
+  border-radius: .375rem;
+  color: var(--foreground);
+  background: var(--background);
+  cursor: pointer;
+  font-size: .8rem;
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(.4rem); }
+}
+@keyframes wave {
+  0%, 100% { transform: rotate(0); }
+  23%, 64% { transform: rotate(15deg); }
+  43%, 79% { transform: rotate(-9deg); }
+}
+@keyframes blink { 0%, 62% { opacity: 1; } 63%, 100% { opacity: 0; } }
+@keyframes fade { to { opacity: 0; } }
+@keyframes slide-away { to { transform: translateY(-100%); } }
+@media (prefers-reduced-motion: reduce) { .intro, .replay { display: none; } }
