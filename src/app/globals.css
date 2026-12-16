@@ -327,3 +327,37 @@
     mask-size: 200vmax;
   }
 }
+/* Low-gloss frost for rounded controls. */
+.glass-control {
+  --glass-rim: rgba(24, 24, 27, 0.10);
+  --glass-fill: rgba(24, 24, 27, 0.025);
+  --glass-hover: rgba(24, 24, 27, 0.055);
+  border: 1px solid var(--glass-rim);
+  background: var(--glass-fill);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  transition: background-color 150ms ease;
+}
+
+.dark .glass-control {
+  --glass-rim: rgba(255, 255, 255, 0.11);
+  --glass-fill: rgba(255, 255, 255, 0.035);
+  --glass-hover: rgba(255, 255, 255, 0.065);
+}
+
+@media (hover: hover) {
+  .glass-control:hover { background: var(--glass-hover); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass-control { transition: none; }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass-control {
+    background: #f4f4f5;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .dark .glass-control { background: #27272a; }
+}

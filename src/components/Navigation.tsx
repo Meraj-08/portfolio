@@ -20,7 +20,7 @@ export default function PageNavigation() {
 
   return (
     <section className="flex items-center justify-between w-full will-change-transform" style={{ opacity: 1, filter: 'blur(0px)', transform: 'none' }}>
-      <div className="flex items-center gap-0.5 p-0.5 bg-black/5 dark:bg-white/10 rounded-full h-[32px]">
+      <div className="glass-control flex h-8 items-center gap-0.5 rounded-full p-0.5">
         <Tooltip>
           <TooltipTrigger asChild>
             <div className="w-7 h-7 bg-transparent has-hover:hover:bg-black/5 dark:has-hover:hover:bg-white/10 transition-[colors] duration-200 rounded-full flex items-center justify-center text-black/75 dark:text-white/80" tabIndex={0} style={{ transform: 'none' }}>
@@ -54,7 +54,7 @@ export default function PageNavigation() {
           </Tooltip>
         )}
       </div>
-      <div className="flex items-center gap-0.5 p-0.5 bg-black/5 dark:bg-white/10 rounded-full h-[32px]">
+      <div className="glass-control flex h-8 items-center gap-0.5 rounded-full p-0.5">
         {mounted && (
           <Tooltip>
             <TooltipTrigger asChild>
