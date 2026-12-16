@@ -56,12 +56,12 @@ export default function ExperienceContent() {
   }
 
   return (
-    <div className="space-y-4 dark:text-white/70 text-black/70 pb-4">
+    <div className="divide-y divide-neutral-200 pb-4 text-black/70 dark:divide-neutral-800 dark:text-white/70">
       {experiences.map((exp) => {
         const isExpanded = expanded[exp.company]
         
         return (
-          <div key={exp.company} className="rounded-lg p-4 sm:p-5">
+          <div key={exp.company} className="p-4 sm:p-5">
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4">
               <div className="flex items-center gap-3 sm:gap-4 flex-1 min-w-0">
                 <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-neutral-200 dark:bg-neutral-800 flex items-center justify-center overflow-hidden shrink-0">
