@@ -21,6 +21,20 @@ export default function ExperienceContent() {
 
   const experiences: ExperienceItem[] = [
     {
+      company: "Orchestrator.inc",
+      position: "Software Engineer",
+      duration: "Sep 2026 – Nov 2026",
+      description: "Built tooling for AI coding agents in the Agent Orchestrator desktop app and backend.",
+      achievements: [
+        "In-app PR review. Built a workspace for reviewing diffs, checks, and comments without leaving the agent session. Added merge queue support and rebase alerts for stacked PRs.",
+        "Agent integrations. Integrated Antigravity and GitHub Copilot via ACP and added live steering across six agents, so users could redirect tasks mid-run.",
+        "Performance. Cut idle daemon wakeups by 23% in a local benchmark without slowing active previews.",
+        "Chat context and continuity. Built Ask in chat and Add to chat to pass code and review comments with file and line context, and Continue turn to pick up stopped work. Added shared skills across agents and fixed Hermes to restore the right conversation.",
+        "Open-source review. Reviewed 100+ PRs across the project, including local testing of OpenCode model overrides and requesting regression coverage for shared skills.",
+      ],
+      href: "https://github.com/OrchestratorInc/agent-orchestrator",
+    },
+    {
       company: "Amazon",
       position: "Software Development Engineer Intern",
       duration: "Jan 2026 – June 2026",
