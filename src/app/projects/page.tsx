@@ -1,11 +1,5 @@
-import { projects } from '@/data/projects'
-import ProjectsListClient from '@/components/ProjectsListClient'
-
-export const metadata = {
-  title: 'Projects | Md Meraj Alam',
-  description: 'Showcase of my projects and work',
-}
+import { redirect } from 'next/navigation'
 
 export default function ProjectsPage() {
-  return <ProjectsListClient projects={projects} />
+  redirect('https://github.com/Meraj-08?tab=repositories')
 }

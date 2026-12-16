@@ -105,9 +105,9 @@ export default function NewHeroSection() {
                 <section id="proof-of-work" aria-labelledby="proof-of-work-title" className="sm:px-12 py-2 scroll-mt-6">
                   <div className="mx-4 mb-3 mt-4 flex items-baseline justify-between gap-4 sm:mt-6">
                     <h2 id="proof-of-work-title" className="text-base sm:text-xl opacity-70 font-[family-name:var(--font-instrument-serif)]">Proof of Work</h2>
-                    <Link href="/projects" className="text-xs text-neutral-600 underline-offset-4 hover:underline focus-visible:underline dark:text-neutral-400">
+                    <a href="https://github.com/Meraj-08?tab=repositories" className="text-xs text-neutral-600 underline-offset-4 hover:underline focus-visible:underline dark:text-neutral-400">
                       All projects
-                    </Link>
+                    </a>
                   </div>
                   <ul className="mx-4 mb-6 divide-y divide-neutral-200 border-y border-neutral-200 dark:divide-neutral-800 dark:border-neutral-800">
                     {projects.filter((project) => project.githubLink).slice(0, 4).map((project) => (
