@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   // TODO: change to your real domain once deployed.
   metadataBase: new URL('https://md-meraj-alam.vercel.app'),
   title: 'Md Meraj Alam',
-  description: 'Software engineer building scalable systems, cloud infrastructure, and full-stack apps. SDE Intern @ Amazon.',
+  description: 'AI and full-stack engineer, core open-source contributor to Agent Orchestrator, and former Amazon SDE intern.',
   icons: {
     icon: '/pfp.jpg',
   },

@@ -16,7 +16,7 @@ import OpenSourceContributionsCard from './ContributionCard'
 import TechStackMarquee from './TechStackMarquee'
 import { Reveal } from './Reveal'
 import { projects } from '@/data/projects'
-import { MasonryProjectCard } from './MasonryProjectCard'
+import { ArrowUpRight } from 'lucide-react'
 import { blogs } from '@/data/blogs'
 import { BlogCard } from './BlogCard'
 import NeumorphButton from './NeumorphButton'
@@ -45,7 +45,7 @@ export default function NewHeroSection() {
             <ProfileHeader
               name="Md Meraj Alam"
               age=""
-              title="SDE Intern @ Amazon • full-stack developer"
+              title="AI & full-stack engineer • Former Amazon SDE Intern"
               profileImage="/pfp.jpg"
               socialLinks={{
                 github: "https://github.com/Meraj-08",
@@ -61,7 +61,7 @@ export default function NewHeroSection() {
               {/* Current Role Section */}
               <Reveal delay={0.1}>
                 <ContentSection
-                  subtitle="Software Engineer | Full-stack Developer"
+                  subtitle="Core open-source contributor to Agent Orchestrator"
                   title=''
                   className="mt-6"
                 >
@@ -77,7 +77,7 @@ export default function NewHeroSection() {
               <Reveal delay={0.1}>
                 <ContentSection className="pb-6 sm:pb-8 pt-4 sm:pt-6 px-2 sm:px-0">
                   <ContentParagraph className="mb-2 text-base sm:text-lg">
-                    <span className="font-medium dark:text-white text-black">I build resilient, high-throughput software.</span> As a CS undergrad and Amazon SDE Intern, I work across backend microservices, AWS cloud infrastructure (CDK, ECS), and full-stack React applications. Whether designing deployment frameworks or executing zero-downtime architectural modernizations, I focus on low-latency systems, clean design, and shipping results at scale.
+                    <span className="font-medium dark:text-white text-black">I build tools for coding agents.</span> I’m a core open-source contributor to Agent Orchestrator, working on agent integrations, in-app code review, and automation. Previously, as an SDE intern at Amazon, I built backend services and AWS infrastructure with CDK and ECS.
                   </ContentParagraph>
                 </ContentSection>
               </Reveal>
@@ -100,28 +100,39 @@ export default function NewHeroSection() {
                   <SectionBorder className="mt-4" />
                 </Reveal>
               
-                 {/* Proof of Work */}
+              {/* Proof of Work */}
               <Reveal delay={0.1}>
-                <div className="sm:px-12 py-2">
-                  <div className="px-4 mb-4 sm:mb-6 mt-4 sm:mt-6">
-                    <h2 className="text-base sm:text-xl opacity-70 font-[family-name:var(--font-instrument-serif)]">Proof of Work</h2>
-                  </div>
-                  <div className="px-4">
-                    <div className="grid grid-cols-1 gap-4 sm:gap-3 sm:grid-cols-2 group">
-                      {projects.slice(0, 4).map((project) => (
-                        <MasonryProjectCard key={project.id} project={project} />
-                      ))}
-                    </div>
-                  </div>
-                  <div className="px-4 flex justify-center mt-6 sm:mt-8 mb-4 sm:mb-6">
-                    <Link href="/projects">
-                      <NeumorphButton className="inline-flex items-center gap-1 px-4 py-2 text-xs sm:text-sm text-neutral-800 dark:text-white/80 hover:text-neutral-900 dark:hover:text-white">
-                        <span>View All</span>
-                        <span>→</span>
-                      </NeumorphButton>
+                <section id="proof-of-work" aria-labelledby="proof-of-work-title" className="sm:px-12 py-2 scroll-mt-6">
+                  <div className="mx-4 mb-3 mt-4 flex items-baseline justify-between gap-4 sm:mt-6">
+                    <h2 id="proof-of-work-title" className="text-base sm:text-xl opacity-70 font-[family-name:var(--font-instrument-serif)]">Proof of Work</h2>
+                    <Link href="/projects" className="text-xs text-neutral-600 underline-offset-4 hover:underline focus-visible:underline dark:text-neutral-400">
+                      All projects
                     </Link>
                   </div>
-                </div>
+                  <ul className="mx-4 mb-6 divide-y divide-neutral-200 border-y border-neutral-200 dark:divide-neutral-800 dark:border-neutral-800">
+                    {projects.filter((project) => project.githubLink).slice(0, 4).map((project) => (
+                      <li key={project.id}>
+                        <a
+                          href={project.githubLink}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="group flex items-center justify-between gap-4 py-3.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neutral-500 sm:py-4"
+                        >
+                          <div className="min-w-0">
+                            <h3 className="text-sm font-semibold leading-snug text-neutral-900 underline-offset-4 group-hover:underline dark:text-neutral-100 sm:text-base">
+                              {project.title}
+                            </h3>
+                            <p className="mt-1 max-w-[62ch] text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
+                              {project.description}
+                            </p>
+                          </div>
+                          <span className="sr-only">Open on GitHub (opens in a new tab)</span>
+                          <ArrowUpRight aria-hidden="true" className="size-4 shrink-0 text-neutral-500 transition-transform group-hover:translate-x-0.5 dark:text-neutral-400 motion-reduce:transition-none" />
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
               </Reveal>
 
               <Reveal delay={0.05}>
@@ -195,7 +206,7 @@ export default function NewHeroSection() {
 
               {/* Open Source Contributions */}
               <Reveal delay={0.1}>
-                <div className="sm:px-12 py-2">
+                <div id="open-source" className="sm:px-12 py-2">
                   <div className="px-4 mb-4 sm:mb-6 mt-4 sm:mt-6">
                     <h2 className="text-base sm:text-xl opacity-70 font-[family-name:var(--font-instrument-serif)]">Open Source Contributions</h2>
                   </div>
@@ -225,7 +236,7 @@ export default function NewHeroSection() {
               <Reveal delay={0.1}>
                 <div className="sm:px-12 py-2">
                   <div className="px-4 mb-4 sm:mb-6 mt-4 sm:mt-6">
-                    <h2 className="text-base sm:text-xl opacity-50 font-[family-name:var(--font-instrument-serif)]">Curated Reads</h2>
+                    <h2 className="text-base sm:text-xl opacity-50 font-[family-name:var(--font-instrument-serif)]">Writing</h2>
                   </div>
                   <div className="px-4">
                     <div className="space-y-0 group">

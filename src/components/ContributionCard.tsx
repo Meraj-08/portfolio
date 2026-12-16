@@ -13,69 +13,37 @@ interface Contribution {
   changedFiles: number
 }
 
-// Curated merged PRs, sorted by total lines changed (additions + deletions).
-// Keep these details static so the section renders without a GitHub token and
-// remains available when GitHub's API is rate limited.
+// The largest merged contribution by diff size in each featured repository.
 const contributions: Contribution[] = [
   {
-    title: 'Add Antigravity ACP support to Chat',
-    description: 'Added Antigravity as a Chat harness, including approvals, model controls, and Terminal ↔ Chat conversation handoff.',
+    title: 'In-app pull request workspace',
+    description: 'Built the session inspector’s PR tab and sidebar, with review threads, checks, merge actions, and stacked PRs inside the workspace.',
     repository: 'OrchestratorInc/agent-orchestrator',
-    link: 'https://github.com/OrchestratorInc/agent-orchestrator/pull/6600',
+    link: 'https://github.com/OrchestratorInc/agent-orchestrator/pull/7394',
+    mergedAt: 'Nov 13, 2026',
+    additions: 21547,
+    deletions: 662,
+    changedFiles: 166,
+  },
+  {
+    title: 'Keep table headers attached during Markdown retrieval',
+    description: 'Preserved column labels when Markdown tables split into chunks, with matching Python and TypeScript behavior and conformance tests.',
+    repository: 'hydra-db/selfgraph',
+    link: 'https://github.com/hydra-db/selfgraph/pull/1504',
+    mergedAt: 'Dec 14, 2026',
+    additions: 396,
+    deletions: 14,
+    changedFiles: 8,
+  },
+  {
+    title: 'Keep agent halt requests from being dropped',
+    description: 'Fixed steering so queued halt requests survive when a streak ends, including when an entire streak and its end arrive in the same telemetry batch.',
+    repository: 'neatlogs/neatroots',
+    link: 'https://github.com/neatlogs/neatroots/pull/88',
     mergedAt: 'Oct 15, 2026',
-    additions: 2865,
-    deletions: 20,
-    changedFiles: 34,
-  },
-  {
-    title: 'Add GitHub Copilot ACP Chat support',
-    description: 'Added Copilot CLI to Chat with approval handling, model selection, history replay, and Terminal ↔ Chat handoff.',
-    repository: 'OrchestratorInc/agent-orchestrator',
-    link: 'https://github.com/OrchestratorInc/agent-orchestrator/pull/6662',
-    mergedAt: 'Oct 16, 2026',
-    additions: 1973,
-    deletions: 74,
-    changedFiles: 22,
-  },
-  {
-    title: 'Continue stopped Chat turns',
-    description: 'Added a Continue action that carries the original task and recent response context into a new turn.',
-    repository: 'OrchestratorInc/agent-orchestrator',
-    link: 'https://github.com/OrchestratorInc/agent-orchestrator/pull/6328',
-    mergedAt: 'Oct 15, 2026',
-    additions: 1423,
-    deletions: 50,
-    changedFiles: 35,
-  },
-  {
-    title: 'Ask about selected lines in Chat',
-    description: 'Added a selection action for asking Chat about code or diff lines directly from the file viewer.',
-    repository: 'OrchestratorInc/agent-orchestrator',
-    link: 'https://github.com/OrchestratorInc/agent-orchestrator/pull/6277',
-    mergedAt: 'Oct 7, 2026',
-    additions: 1190,
-    deletions: 2,
-    changedFiles: 27,
-  },
-  {
-    title: 'Add AeroLeads plugin integration',
-    description: 'Added a LinkedIn profile details integration with API-key authentication, validation, and error handling.',
-    repository: 'corsairdev/corsair',
-    link: 'https://github.com/corsairdev/corsair/pull/729',
-    mergedAt: 'Aug 21, 2026',
-    additions: 1124,
-    deletions: 0,
-    changedFiles: 17,
-  },
-  {
-    title: 'Remember file display mode across sessions',
-    description: 'Preserved a file tab’s selected preview mode when navigating between sessions and returning.',
-    repository: 'OrchestratorInc/agent-orchestrator',
-    link: 'https://github.com/OrchestratorInc/agent-orchestrator/pull/5997',
-    mergedAt: 'Oct 3, 2026',
-    additions: 358,
-    deletions: 17,
-    changedFiles: 10,
+    additions: 174,
+    deletions: 12,
+    changedFiles: 4,
   },
 ]
 

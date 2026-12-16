@@ -24,12 +24,15 @@ export default function Reachout({
   subtitle = "Find me on these platforms",
   socialLinks = {
     github: "https://github.com/Meraj-08",
+    twitter: "https://x.com/Merajamz",
     linkedin: "https://www.linkedin.com/in/md-meraj-alam-4670272a6/",
     leetcode: "https://leetcode.com/u/mdmeraj08/",
-    resume: "https://drive.google.com/file/d/1lPVbKG472Oq7L0KhmkvXJpppgVzfAGjQ/view?usp=sharing",
     mail: "mailto:mdmerajalam821@gmail.com"
   }
 }: ReachoutProps) {
+  const xUsername = socialLinks.twitter?.match(/(?:x|twitter)\.com\/@?([^/?#]+)/i)?.[1]
+  const xLabel = xUsername ? `@${xUsername}` : "X"
+
   return (
     <div className="sm:px-12 px-4 pb-24 sm:pb-28">
       <div className="text-center sm:text-left w-full">
@@ -133,6 +136,7 @@ export default function Reachout({
             <a
               className="touch-manipulation active:opacity-75"
               href={socialLinks.twitter}
+              aria-label={xUsername ? `${xLabel} on X` : "X"}
               target="_blank"
               rel="noopener noreferrer"
               style={{
@@ -142,24 +146,13 @@ export default function Reachout({
                 userSelect: "none",
               }}
             >
-              <Tooltip
-                content={
-                  <Image
-                    width={1206}
-                    height={1220}
-                    src="/twt.png"
-                    alt="Twitter"
-                    className="rounded-sm max-w-full h-auto"
-                    unoptimized
-                  />
-                }
-              >
-                  <NeumorphButton className="flex items-center gap-1.5 sm:gap-2 px-3 py-2 sm:px-3 sm:py-2">
-                    <FaXTwitter className="text-[20px] sm:text-[18px] text-neutral-800 dark:text-white/80 shrink-0" />
-                    <span className="hidden sm:inline text-sm font-medium text-neutral-800 dark:text-white/80">
-                      Twitter
-                    </span>
-                  </NeumorphButton>
+              <Tooltip content={xUsername ? `${xLabel} on X` : "X"} padded>
+                <NeumorphButton className="flex items-center gap-1.5 sm:gap-2 px-3 py-2 sm:px-3 sm:py-2">
+                  <FaXTwitter aria-hidden="true" className="text-[20px] sm:text-[18px] text-neutral-800 dark:text-white/80 shrink-0" />
+                  <span className="hidden sm:inline text-sm font-medium text-neutral-800 dark:text-white/80">
+                    {xLabel}
+                  </span>
+                </NeumorphButton>
               </Tooltip>
             </a>
           )}

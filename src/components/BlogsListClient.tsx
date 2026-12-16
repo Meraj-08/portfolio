@@ -29,7 +29,7 @@ export default function BlogsListClient({ blogs }: BlogsListClientProps) {
                       <PageNavigation />
                     </div>
                     <h1 className="text-2xl sm:text-3xl font-[family-name:var(--font-instrument-serif)] italic font-medium mb-4 text-neutral-900 dark:text-neutral-100 tracking-tight">
-                      Blogs
+                      Writing
                     </h1>
                     <p className="text-lg text-neutral-500 dark:text-neutral-400 tracking-wide">
                       Technical writings and thoughts

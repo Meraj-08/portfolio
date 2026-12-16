@@ -2,10 +2,20 @@ import { Project } from '@/types/project'
 
 export const projects: Project[] = [
   {
+    id: 'crosshold',
+    title: 'Crosshold',
+    description: 'Explore company relationships and cited evidence across SEC filings.',
+    longDescription: 'Crosshold shows why companies on a watchlist are connected. Follow a contract, venture, or other relationship to the SEC filing passage that supports it, or compare filings across time.\n\nI evaluated retrieval on 1,948 FinMultiHopQA questions. The approach beat plain vector retrieval on recall but tied a company- and year-filtered baseline. Its main advantage is making cross-company evidence paths and filing timelines visible.',
+    image: '/assets/projects/crosshold.webp',
+    liveLink: 'https://crosshold.vercel.app/',
+    githubLink: 'https://github.com/Meraj-08/crosshold',
+    tags: ['Graph RAG', 'HydraDB', 'SelfGraph', 'Evaluation'],
+  },
+  {
     id: 'naano',
-    title: "Naano — B2B LinkedIn Creator Marketplace",
+    title: "Naano - B2B LinkedIn Creator Marketplace",
     description: "A pixel-faithful rebuild of the Naano marketing site into a clean, modern Next.js + TypeScript codebase.",
-    longDescription: "A from-scratch rebuild of naano.com — a B2B LinkedIn creator marketplace — into a clean, modern Next.js + TypeScript codebase.\n\nRecreated the full landing experience: hero, feature sections, and the companies / creators / agencies flows, with a fully responsive layout built on Tailwind CSS and shadcn/ui components.\n\nWired up Supabase auth with Google OAuth scaffolding for the sign-in flows, and deployed the result on Vercel.",
+    longDescription: "A from-scratch rebuild of naano.com - a B2B LinkedIn creator marketplace - into a clean, modern Next.js + TypeScript codebase.\n\nRecreated the full landing experience: hero, feature sections, and the companies / creators / agencies flows, with a fully responsive layout built on Tailwind CSS and shadcn/ui components.\n\nWired up Supabase auth with Google OAuth scaffolding for the sign-in flows, and deployed the result on Vercel.",
     image: "/assets/projects/naano.png",
     liveLink: "https://naano-rebuild-one.vercel.app",
     githubLink: "https://github.com/Meraj-08/naano-rebuild",
@@ -20,7 +30,7 @@ export const projects: Project[] = [
   {
     id: 'event-management-platform',
     title: "Event Management Platform",
-    description: "Official hackathon website built with the MERN stack — scaled to 2000+ participants and 100+ verified certificates.",
+    description: "Official hackathon website built with the MERN stack - scaled to 2000+ participants and 100+ verified certificates.",
     longDescription: "Official hackathon website built with the MERN stack to manage everything from participant onboarding to final awards. Scaled to 2000+ participants and issued 100+ verified team certificates, featuring a live-updating timeline and smooth organizer–participant coordination.\n\nReact frontend with a fully responsive layout, background video loop, Framer Motion animations, and scroll-triggered effects (React Router, Styled Components, React Intersection Observer).\n\nMulti-step registration with client-side validation plus core pages: Home, About, Schedule, Register, and Contact.\n\nEmailJS-powered contact form and a certificate-ready system; live, animated event timeline and multi-phase schedule.",
     image: "/assets/projects/hackaholic.png",
     githubLink: "https://github.com/Meraj-08/Hackaholic_website",
